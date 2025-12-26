@@ -1,0 +1,161 @@
+/* Card Container */
+.service-unit-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0; /* Light gray border */
+    padding: 30px 20px;
+    text-align: center; /* Center everything */
+    border-radius: 8px; /* Rounded corners */
+    transition: all 0.3s ease; /* Smooth hover animation */
+    height: 100%; /* Makes all cards in a row equal height */
+}
+
+/* Hover Effect */
+.service-unit-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08); /* Shadow on hover */
+    transform: translateY(-5px); /* Lift up slightly */
+    border-color: #38c172; /* Change border color on hover (Green) */
+}
+
+/* Icon Style */
+.service-icon {
+    font-size: 40px; /* Icon size */
+    color: #38c172; /* Icon Color (Green) */
+    margin-bottom: 15px;
+}
+
+/* Title Style */
+.service-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+/* Separator Line Style */
+.service-separator {
+    width: 50px; /* Length of the line */
+    height: 3px; /* Thickness */
+    background-color: #38c172; /* Line Color */
+    margin: 0 auto 15px auto; /* Centers the line */
+}
+
+/* Description Text */
+.service-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Price Style */
+.service-price {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+/* --- 1. ACCORDION SHELL STYLING (Modernized) --- */
+
+/* The Container for each tab */
+.custom-service-accordion .w-tabs-section {
+    background-color: #ffffff;
+    /* Soft, barely visible border */
+    border: 1px solid #f2f4f8; 
+    /* Bigger rounded corners looks more modern/friendly */
+    border-radius: 12px; 
+    /* INCREASED SPACING: This separates the sections */
+    margin-bottom: 24px !important; 
+    /* Soft shadow creates depth */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04); 
+    /* Smooth animation for hover effects */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden; /* Ensures content doesn't spill out of rounded corners */
+}
+
+/* HOVER EFFECT: The "Lift" */
+.custom-service-accordion .w-tabs-section:hover {
+    transform: translateY(-4px); /* Moves the box up slightly */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08); /* Shadow gets bigger/softer */
+    border-color: #38c172; /* Subtle green border on hover */
+}
+
+/* The Clickable Header Area */
+.custom-service-accordion .w-tabs-section-header {
+    background: #fff !important;
+    /* More breathing room inside the button */
+    padding: 20px 25px !important; 
+}
+
+/* The Title Text */
+.custom-service-accordion .w-tabs-section-title {
+    font-size: 18px; /* Slightly larger text */
+    font-weight: 700;
+    color: #2d3748; /* Softer dark gray, less harsh than pure black */
+    letter-spacing: -0.01em; /* Tighter tracking looks cleaner */
+}
+
+/* The Icon (Left of text) */
+.custom-service-accordion .w-tabs-section-header i {
+    font-size: 20px;
+    color: #a0aec0; /* Start with a subtle gray icon */
+    margin-right: 15px; /* Space between icon and text */
+    transition: color 0.3s ease;
+}
+
+/* The Arrow Icon (Right side) */
+.custom-service-accordion .w-tabs-section-control {
+    opacity: 0.5; /* Make the arrow subtle */
+}
+
+/* --- ACTIVE STATE (When Open) --- */
+
+/* Keep the Green Border when open */
+.custom-service-accordion .w-tabs-section.active {
+    border-color: #38c172 !important;
+    box-shadow: 0 10px 25px rgba(56, 193, 114, 0.15); /* Greenish glow */
+    transform: translateY(-4px); /* Keep it lifted */
+}
+
+/* Turn Title Green */
+.custom-service-accordion .w-tabs-section.active .w-tabs-section-title {
+    color: #38c172 !important;
+}
+
+/* Turn Main Icon Green */
+.custom-service-accordion .w-tabs-section.active .w-tabs-section-header i {
+    color: #38c172 !important;
+}
+
+/* Turn Arrow Icon Green */
+.custom-service-accordion .w-tabs-section.active .w-tabs-section-control {
+    color: #38c172 !important;
+    opacity: 1;
+}
+
+/* Fix spacing inside the open content area */
+.custom-service-accordion .w-tabs-section-content {
+    border-top: 1px solid #f2f4f8; /* Separate header from content */
+    
+    
+    
+}
+
+
+
+
+/* --- 2. INTERNAL GRID LAYOUT (Fixing the card stacking) --- */
+
+/* This forces the cards inside the accordion to sit side-by-side */
+.custom-service-accordion .w-tabs-section-content .wpb_wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Columns */
+    gap: 20px; /* Space between cards */
+    padding: 20px;
+}
+
+/* Mobile Fix: Stack them on small screens */
+@media (max-width: 768px) {
+    .custom-service-accordion .w-tabs-section-content .wpb_wrapper {
+        grid-template-columns: 1fr; /* 1 Column on mobile */
+    }
+}
